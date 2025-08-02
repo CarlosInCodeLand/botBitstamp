@@ -39,7 +39,7 @@ def on_messege(ws, messege):
     if price > 117000:
         vender()
     elif price < 114500:
-        comprar()
+        comprar(quantidade=1)
     else:
         print('aguardar')
 if __name__ == "__main__":
