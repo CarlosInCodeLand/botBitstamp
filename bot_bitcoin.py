@@ -1,7 +1,7 @@
 import websocket
 import json
 import bitstamp.client
-
+import credenciais
 
 def on_open(ws):
     print('Abriu a conexao')
@@ -19,14 +19,17 @@ def on_closed(ws):
 def error(ws, error):
     print(error)
 
-def vender():
-    print('vendendo')
+def comprar(quantidade):
+    trading_cliente = cliente()
+    trading_cliente.buy_market_order(quantidade, base="btc", quote="usd")
 
-def comprar():
-    print('comprando')
+def vender(quantidade):
+    trading_cliente = cliente()
+    trading_cliente.sell_market_order(quantidade, base="btc", quote="usd")
+
 
 def cliente():
-    trading_client = bitstamp.client.Trading(username=None, key=None, secret=None)
+    return bitstamp.client.Trading(username=credenciais.USERNAME, key=credenciais.KEY, secret=credenciais.SECRET)
 
 def on_messege(ws, messege):
     messege = json.loads(messege)
